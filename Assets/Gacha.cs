@@ -32,26 +32,35 @@ public class Gacha : MonoBehaviour
         ActualizarDano();
     }
 
+    public static int Copias(Personaje p) => PlayerPrefs.GetInt(p.name, 0);
+
+    public static int Poder(Personaje p) => p.poder + p.poder * (Copias(p) - 1) / 10;
+
+    public void Elegir(Personaje p)
+    {
+        PlayerPrefs.SetString("elegido", p.name);
+        PlayerPrefs.Save();
+        ActualizarDano();
+    }
+
     void ActualizarDano()
     {
+        string elegido = PlayerPrefs.GetString("elegido", "");
         Personaje activo = null;
-        int mejor = 0;
 
         foreach (var p in personajes)
         {
-            int copias = PlayerPrefs.GetInt(p.name, 0);
-            if (copias == 0) continue;
-
-            int poder = p.poder + p.poder * (copias - 1) / 10;
-            if (poder > mejor) { mejor = poder; activo = p; }
+            if (Copias(p) == 0) continue;
+            if (p.name == elegido) { activo = p; break; }
+            if (activo == null || Poder(p) > Poder(activo)) activo = p;
         }
 
-        ataque.dano = 100 + mejor;
+        habilidad.Equipar(activo);
         if (activo == null) return;
 
+        ataque.dano = 100 + Poder(activo);
         ataque.alcance = activo.alcance;
         ataque.enfriamiento = activo.enfriamiento;
         ataque.GetComponent<Renderer>().material.color = activo.color;
-        habilidad.Equipar(activo);
     }
 }

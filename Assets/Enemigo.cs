@@ -14,8 +14,17 @@ public class Enemigo : MonoBehaviour
     float siguienteAtaque;
     public Torre torre;
     Vector3 inicio;
+    Renderer dibujo;
+    Color colorBase;
 
-    void Awake() => inicio = transform.position;
+    void Awake()
+    {
+        inicio = transform.position;
+        dibujo = GetComponent<Renderer>();
+        colorBase = dibujo.material.color;
+    }
+
+    void Restaurar() => dibujo.material.color = colorBase;
 
     void Update()
     {
@@ -46,6 +55,11 @@ public class Enemigo : MonoBehaviour
 
     public void RecibirDano(int cantidad)
     {
+        NumeroDano.Crear(transform.position, cantidad);
+        dibujo.material.color = Color.red;
+        CancelInvoke(nameof(Restaurar));
+        Invoke(nameof(Restaurar), 0.1f);
+
         vida -= cantidad;
         barra.value = vida;
         if (vida <= 0) torre.EnemigoDerrotado();

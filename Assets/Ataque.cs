@@ -18,6 +18,7 @@ public class Ataque : MonoBehaviour
     {
         if (Time.time < siguiente) return;
         siguiente = Time.time + enfriamiento;
+        GetComponentInChildren<Animator>().SetTrigger("atacar");
 
         foreach (var c in Physics.OverlapSphere(transform.position, alcance))
             if (c.TryGetComponent(out Enemigo e))

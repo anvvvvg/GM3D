@@ -15,3 +15,10 @@ MonoBehaviour:
   nombre: Nyra, cazadora de bruma
   rareza: 2
   poder: 80
+  color: {r: 0, g: 0.087055825, b: 0.735849, a: 1}
+  alcance: 3.5
+  enfriamiento: 0.4
+  habilidad: Niebla
+  multiplicador: 3
+  radio: 4
+  recarga: 5

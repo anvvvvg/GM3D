@@ -15,3 +15,10 @@ MonoBehaviour:
   nombre: "Kael, guardi\xE1n del alba"
   rareza: 3
   poder: 300
+  color: {r: 0.8490566, g: 0.6836455, b: 0, a: 1}
+  alcance: 3
+  enfriamiento: 0.3
+  habilidad: Alba
+  multiplicador: 3
+  radio: 4
+  recarga: 5

@@ -1,0 +1,2 @@
+C:\Users\Greco\Documents\Uni-Proyect\GrecoM3D\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\CMakeLists.txt
+C:\Users\Greco\Documents\Uni-Proyect\GrecoM3D\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\GameActivity\CMakeLists.txt

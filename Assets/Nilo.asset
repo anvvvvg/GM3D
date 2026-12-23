@@ -15,3 +15,10 @@ MonoBehaviour:
   nombre: Nilo, aprendiz
   rareza: 1
   poder: 20
+  color: {r: 0.012896703, g: 0.7075472, b: 0, a: 1}
+  alcance: 2.5
+  enfriamiento: 0.5
+  habilidad: Tajo
+  multiplicador: 3
+  radio: 4
+  recarga: 5
